@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UTD JURS Research Exploration Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f6f7f6;
+            color: #1f2933;
+        }
+
+        .utd-header {
+            background: #154734;
+            color: white;
+            padding: 2rem 0;
+            border-bottom: 8px solid #e87500;
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .utd-logo {
+            background: #e87500;
+            color: white;
+            font-weight: bold;
+            font-size: 1.8rem;
+            padding: 1rem 1.4rem;
+            border-radius: 6px;
+        }
+
+        .header-inner h1 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        .header-inner p {
+            margin: 0.35rem 0 0;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 2.5rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            color: #154734;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-top: 6px solid #154734;
+            border-radius: 8px;
+            padding: 1.75rem;
+            margin-top: 1.75rem;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #154734;
+            margin-bottom: 0.6rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            font-size: 1rem;
+            padding: 1rem;
+            border: 1px solid #c9d1d3;
+            border-radius: 5px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 1rem;
+            background: #e87500;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 0.85rem 1.35rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c96200;
+        }
+
+        .note {
+            background: #f1f7f4;
+            border-left: 4px solid #e87500;
+            padding: 0.85rem 1rem;
+            margin: 1rem 0 1.5rem;
+            line-height: 1.5;
+        }
+
+        .report-content {
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .report-content pre {
+            white-space: pre-wrap;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            background: #fafafa;
+            border-radius: 6px;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+
+        .trace-intro {
+            margin-bottom: 1rem;
+            color: #4b5563;
+        }
+
+        .trace-step {
+            background: #f8faf9;
+            border-left: 4px solid #e87500;
+            margin: 1rem 0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .trace-step summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #154734;
+            padding: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .trace-step summary:hover {
+            background: #eef5f1;
+        }
+
+        .trace-content {
+            padding: 0 1rem 1rem;
+        }
+
+        .trace-content h3 {
+            color: #154734;
+            margin: 1rem 0 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .trace-content p {
+            margin: 0.25rem 0 0.75rem;
+            line-height: 1.5;
+        }
+
+        code {
+            background: #eef2f1;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: Menlo, Monaco, Consolas, monospace;
+        }
+
+        .observation-box {
+            background: white;
+            border: 1px solid #d7dedb;
+            padding: 0.85rem;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="utd-header">
+        <div class="header-inner">
+            <div class="utd-logo">UTD</div>
+            <div>
+                <h1>JURS Research Exploration Assistant</h1>
+                <p>Student research support prototype</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>5 Key Research Areas to Explore</h2>
+            <p>
+                Enter a research topic and this assistant will run a research-agent workflow:
+                think, act, observe, and generate five key areas a researcher should explore further.
+            </p>
+        </section>
+
+        <form method="POST" class="card">
+            <label for="topic">Research subject</label>
+
+            <textarea
+                id="topic"
+                name="topic"
+                placeholder="Example: AI agents in education"
+                required>{{ topic }}</textarea>
+
+            <button type="submit">Generate Research Areas</button>
+        </form>
+
+        {% if report %}
+        <section class="card">
+            <h2>Generated Research Areas</h2>
+
+            <p class="note">
+                These research areas are generated using live SerpAPI search results and summarized by the BluesMind LLM.
+            </p>
+
+            <div class="report-content">
+                <pre>{{ report }}</pre>
+            </div>
+        </section>
+        {% endif %}
+
+        {% if trace %}
+        <section class="card">
+            <h2>Agent Run Trace</h2>
+
+            <p class="trace-intro">
+                Expand each step to see how the agent planned the search, gathered observations, and produced the final output.
+            </p>
+
+            {% for item in trace %}
+            <details class="trace-step">
+                <summary>Step {{ item.step }} — {{ item.action|upper }}</summary>
+
+                <div class="trace-content">
+                    <h3>THINK</h3>
+                    <p>{{ item.thought }}</p>
+
+                    <h3>ACT</h3>
+                    {% if item.query %}
+                        <p><code>search("{{ item.query }}")</code></p>
+                    {% else %}
+                        <p><code>{{ item.action }}</code></p>
+                    {% endif %}
+
+                    <h3>OBSERVE</h3>
+                    <div class="observation-box">{{ item.observation }}</div>
+                </div>
+            </details>
+            {% endfor %}
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>

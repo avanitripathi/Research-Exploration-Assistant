@@ -1,0 +1,132 @@
+:root {
+    --utd-orange: #E87500;
+    --utd-green: #154734;
+    --utd-dark: #1F2933;
+    --utd-light: #F4F6F4;
+    --white: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--utd-light);
+    color: var(--utd-dark);
+}
+
+.utd-header {
+    background: var(--utd-green);
+    color: white;
+    border-bottom: 8px solid var(--utd-orange);
+    padding: 26px 0;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0 20px;
+}
+
+.utd-logo {
+    background: var(--utd-orange);
+    color: white;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 2px;
+    padding: 18px 20px;
+    border-radius: 4px;
+}
+
+.utd-header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+.utd-header p {
+    margin: 6px 0 0;
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 960px;
+    margin: 36px auto;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    color: var(--utd-green);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.ai-note {
+    background: #FFF4E6;
+    border-left: 6px solid var(--utd-orange);
+    padding: 14px 16px;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.card {
+    background: var(--white);
+    padding: 26px;
+    margin-bottom: 26px;
+    border-radius: 6px;
+    border-top: 5px solid var(--utd-green);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.09);
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    color: var(--utd-green);
+    margin-bottom: 8px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 125px;
+    padding: 12px;
+    font-size: 16px;
+    box-sizing: border-box;
+    border: 2px solid #c9d1d3;
+    border-radius: 4px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--utd-orange);
+}
+
+button {
+    margin-top: 14px;
+    padding: 12px 20px;
+    background: var(--utd-orange);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #c75f00;
+}
+
+pre {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.trace-item {
+    border-left: 5px solid var(--utd-orange);
+    background: #f8faf8;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+}
+
+.trace-item strong {
+    color: var(--utd-green);
+}
